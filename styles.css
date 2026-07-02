@@ -1,0 +1,176 @@
+/* =========================
+   General page setup
+   ========================= */
+:root {
+    color-scheme: light;
+    --bg: #fff7e6;
+    --card: #ffffff;
+    --text: #2f241d;
+    --muted: #786a5f;
+    --accent: #f59e0b;
+    --accent-dark: #d97706;
+    --border: #f0e2c9;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, var(--bg), #ffe9b3);
+    color: var(--text);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+/* =========================
+Main card layout
+   ========================= */
+.card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* 0 1 10 100 */
+
+
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--accent-dark);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+.intro {
+    margin: 8px 0 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.count-box {
+    background: #fff3d1;
+    color: var(--accent-dark);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* =========================
+   Form section
+   ========================= */
+.form {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.input-row input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 14px;
+    outline: none;
+}
+
+.input-row button,
+.ghost-btn,
+.remove-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.input-row button {
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+}
+
+/* =========================
+List section
+   ========================= */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.ghost-btn {
+    background: #f5f5f5;
+    color: #444;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f2ecdf;
+}
+
+.item-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.item-text.done {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.remove-btn {
+    background: var(--danger);
+    color: white;
+}
+
+.empty {
+    padding: 12px 0;
+    color: var(--muted);
+    font-style: italic;
+}

@@ -1,0 +1,126 @@
+Minimart script.js — Line-by-line explanation
+
+This file explains what each part of `script.js` does in simple, clear language.
+
+Header comments and structure:
+- The original `script.js` is organized into numbered steps (Step 1, Step 2, ...). Each step groups related code for clarity. Below, each line or small group of lines is explained in plain English.
+
+Step 1: Get the page elements
+- const form = document.getElementById("itemForm");
+  - Finds the <form> element on the page whose `id` is "itemForm". We store a reference so we can listen for when the user submits the form.
+- const input = document.getElementById("itemInput");
+  - Finds the text input where the user types a new item. We will read its value when adding an item.
+- const list = document.getElementById("itemList");
+  - Finds the <ul> element where the shopping list items will be shown.
+- const clearBtn = document.getElementById("clearBtn");
+  - Finds the button that clears all items from the list.
+- const countBox = document.getElementById("itemCount");
+  - Finds the small box that shows how many items are in the list. We update this each time the list changes.
+
+Step 2: Create a storage name
+- const STORAGE_KEY = "miniMartItems";
+  - This is the key name used when saving and loading the list from the browser's local storage. Using a single constant makes it easy to change the key in one place.
+
+Step 3: Create an empty list to hold items
+- let items = [];
+  - This creates an empty JavaScript array that will hold the items. Each item is an object like { name: "Milk", done: false }.
+
+Step 4: Load saved items from browser storage
+- function loadItems() { ... }
+  - This function reads any previously saved list from `localStorage` and restores it into `items`.
+- const savedItems = localStorage.getItem(STORAGE_KEY);
+  - Gets the stored string from local storage under the `STORAGE_KEY`. If nothing was stored, this will be `null`.
+- if (savedItems) { items = JSON.parse(savedItems); } else { items = []; }
+  - If a saved string exists, `JSON.parse` turns that string back into an array of objects and assigns it to `items`. If nothing was saved, `items` stays an empty array.
+- showItems();
+  - After loading, the function calls `showItems()` so the list on the page matches the loaded data.
+
+Step 5: Save the items back to storage
+- function saveItems() { ... }
+  - This function stores the current `items` array into local storage so it persists across page reloads.
+- localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  - `JSON.stringify` turns the `items` array into a string so it can be saved in local storage.
+- updateCount();
+  - After saving, it updates the on-screen counter of how many items are present.
+
+Step 6: Show the items on the page
+- function showItems() { ... }
+  - This function clears the current HTML list and rebuilds it from the `items` array.
+- list.innerHTML = "";
+  - Empties the existing list markup so we can redraw all items fresh.
+- if (items.length === 0) { ... }
+  - If there are no items, create a single <li> with a friendly message and show the count. Then return early.
+- items.forEach((item, index) => { ... });
+  - For each item object in the array, the code creates HTML elements and adds them to the page.
+    - const li = document.createElement("li");
+      - Makes a list item <li> to hold one shopping item.
+    - li.className = "list-item";
+      - Gives the list item a class so CSS can style it.
+    - const textWrap = document.createElement("div");
+      - Creates a container for the checkbox and the text.
+    - textWrap.className = "item-text";
+      - Class name for styling.
+    - if (item.done) { textWrap.classList.add("done"); }
+      - If the item object has `done: true`, add a class that usually applies a "checked" style (like line-through).
+    - const checkbox = document.createElement("input"); checkbox.type = "checkbox";
+      - Create a checkbox so the user can mark the item done/undone.
+    - checkbox.checked = item.done;
+      - Set the checkbox state based on the item's `done` value.
+    - checkbox.dataset.index = index;
+      - Store the `index` on the checkbox using dataset so later we know which item was changed.
+    - const span = document.createElement("span"); span.textContent = item.name;
+      - Create a span that shows the item's name (text).
+    - const removeBtn = document.createElement("button"); removeBtn.className = "remove-btn"; removeBtn.textContent = "Remove"; removeBtn.dataset.index = index;
+      - Create a Remove button, and attach the same `index` so we can identify which item to remove when the button is clicked.
+    - Append the checkbox and text into the list item, then append the remove button and add to the <ul>.
+- updateCount();
+  - After drawing all items, update the on-screen item count.
+
+Step 7: Update the item count display
+- function updateCount() { ... }
+  - This sets the text for the `countBox` element.
+- const total = items.length;
+  - Count how many item objects are in the array.
+- countBox.textContent = `${total} item${total === 1 ? "" : "s"}`;
+  - Show "1 item" or "N items" correctly by using a small plural rule.
+
+Step 8: Add a new item when the form is submitted
+- form.addEventListener("submit", function (event) { ... });
+  - Listen for the form submission (user pressing Enter or clicking Add).
+- event.preventDefault();
+  - Prevents the browser from reloading the page when the form is submitted. This keeps the app single-page.
+- const newItemName = input.value.trim();
+  - Read what the user typed and remove any extra spaces at the start or end.
+- if (newItemName) { items.push({ name: newItemName, done: false }); saveItems(); showItems(); input.value = ""; input.focus(); }
+  - If the input is not empty, add a new object for this item to the `items` array. `done` starts as `false`. Then save to storage, redraw the list, clear the input box, and keep the input focused so the user can type another item quickly.
+
+Step 9: Remove an item or mark it as done
+- list.addEventListener("click", function (event) { ... });
+  - This listens for clicks inside the list. It handles the Remove button.
+- if (event.target.classList.contains("remove-btn")) { const index = Number(event.target.dataset.index); items.splice(index, 1); saveItems(); showItems(); }
+  - When a Remove button was clicked, read the `index` stored on its dataset, turn it into a number, remove that item from the `items` array using `splice`, then save and redraw.
+
+- list.addEventListener("change", function (event) { ... });
+  - This listens for change events inside the list (most importantly the checkbox toggles).
+- if (event.target.type === "checkbox") { const index = Number(event.target.dataset.index); items[index].done = event.target.checked; saveItems(); showItems(); }
+  - When a checkbox changes, find which item using the stored `index`, set its `done` property to the checkbox state (`true` or `false`), then save and redraw.
+
+Step 10: Clear every item from the list
+- clearBtn.addEventListener("click", function () { items = []; saveItems(); showItems(); });
+  - Clicking the Clear all button empties the `items` array, saves the empty list to local storage, and redraws the (now empty) list on the page.
+
+Step 11: Start the app when the page opens
+- loadItems();
+  - When the file runs, this call loads any saved items and draws the screen immediately. That is how the app restores previous data after a refresh.
+
+Extra notes and tips
+- Data format: Each item is stored as an object: { name: "Item text", done: true|false }. The whole array is saved as JSON in localStorage under the key "miniMartItems".
+- Why JSON: localStorage only stores strings. `JSON.stringify` converts the array to a string, and `JSON.parse` converts it back to objects.
+- Why use `dataset.index`: Storing the item's index on the DOM element makes it easy to know which item to update or remove when a button or checkbox is clicked.
+- Redrawing list: The code clears the whole list and rebuilds it from the data each time. This is simple and reliable for a small list.
+
+If you want, I can also:
+- Create a version that saves unique IDs instead of array index (safer when items can be reordered).
+- Add keyboard shortcuts, item editing, or a small animation when adding/removing items.
+
+File created: script-explanation.txt

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Mart</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- =========================
+    Main content card
+    ========================= -->
+    <main class="card">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Simple Mini Mart</p>
+                <h1>Build your shopping list</h1>
+                <p class="intro">Type what you need. Your list stays saved on this device.</p>
+            </div>
+            <div id="itemCount" class="count-box">0 items</div>
+        </header>
+
+        <!-- =========================
+        Input form
+        ========================= -->
+        <form id="itemForm" class="form">
+            <label for="itemInput">Add an item</label>
+            <div class="input-row">
+                <input id="itemInput" type="text" placeholder="Example: Soap" required />
+                <button type="submit">Add</button>
+            </div>
+        </form>
+
+        <!-- =========================
+        Shopping list section
+        ========================= -->
+        <section class="list-section">
+            <div class="list-header">
+                <h2>Your items</h2>
+                <button id="clearBtn" class="ghost-btn">Clear all</button>
+            </div>
+            <ul id="itemList">
+                
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
